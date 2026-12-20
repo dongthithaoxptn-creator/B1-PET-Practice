@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B1 Preliminary – Teacher page</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+.tt{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.tt .pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tt .pick select{font:inherit;padding:9px 12px;border:2px solid var(--navy);border-radius:8px;font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.tabs button,.tabs a{font-family:inherit;font-weight:700;font-size:16px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px 10px 0 0;padding:9px 18px;cursor:pointer;text-decoration:none}
+.tabs button.on{background:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:18px 22px;margin-bottom:22px}
+.tt table{border-collapse:collapse;width:100%;background:#fff;margin-top:10px;font-size:15px}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.tt th{background:var(--sky)}
+.tt tr.on td{background:#fff8e6;font-weight:700}
+.tt tr{cursor:pointer}
+.trk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.trk b{color:var(--navy)}
+.trk audio{width:100%;margin-top:6px}
+.sp h3{margin:22px 0 4px;color:#fff;background:linear-gradient(90deg,var(--navy),#1d4f80);padding:9px 14px;border-radius:10px;font-size:18px}
+.sp h3 small{font-weight:400;opacity:.85}
+.sp h4{margin:16px 0 6px;color:var(--navy)}
+.sp .do{color:var(--mute);font-style:italic;margin:6px 0}
+.sp ol,.sp ul{margin:4px 0;padding-left:24px}
+.sp li{margin:5px 0;line-height:1.45}
+.sp .say{font-weight:600}
+.sp .pics{text-align:center;margin:10px 0}
+.sp .pics img{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+#picOv{display:none;position:fixed;inset:0;background:#fff;z-index:99;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#picOv.on{display:flex}
+#picOv img{max-width:100%;max-height:100%}
+#login{max-width:460px;margin:30px auto;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:20px 24px}
+#login h2{margin:0 0 6px;color:var(--navy)}
+#login input{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--navy);border-radius:8px;margin:8px 0}
+#login button,.ob{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#login .msg{color:var(--red);font-weight:600;min-height:1.4em;margin:6px 0 0}
+#openBox{margin:14px 0 0;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:2px solid var(--line);background:#f7f9fc}
+#openBox.is-open{border-color:var(--green);background:#eaf8f0}
+#openBox .st{font-size:18px;font-weight:700}
+#openBox .pin{font-size:30px;font-weight:800;letter-spacing:4px;color:#145c33;background:#fff;border:2px dashed var(--green);border-radius:10px;padding:2px 14px}
+#openBox .ob{margin-left:auto}
+#openBox .ob.close{background:var(--red)}
+#openBox small{color:var(--mute);flex-basis:100%}
+.tt td .on-badge{color:#145c33;font-weight:700}
+.tt td button{font-family:inherit;font-weight:600;font-size:14px;border-radius:6px;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:3px 10px;cursor:pointer}
+.who{float:right;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-in"><h1>Teacher page</h1><p>Choose the test code you gave your class. Play the Listening audio, then do the Speaking test with each pair.</p></div></div>
+<main class="tt">
+ <div id="login" style="display:none"><h2>&#128274; Teacher login</h2><p>Type the teacher password (the one written in your Google Sheet script).</p>
+  <input id="tpw" type="password" autocomplete="current-password" placeholder="Teacher password"><button id="bLogin">Log in</button><p class="msg" id="loginMsg"></p></div>
+ <div id="main" style="display:none">
+ <div class="intro">
+  <p class="who"><a href="#" id="bLogout">Log out</a></p>
+  <div class="pick"><label for="sel"><b>Test code:</b></label> <select id="sel"></select><span id="info"></span></div>
+  <div id="openBox"></div>
+  <div class="tabs"><button id="tL" class="on">&#127911; Listening audio</button><button id="tS">&#127908; Speaking test</button><a id="aWhole" href="#" target="_blank">&#128214; See the whole test (with answers)</a></div>
+  <div class="panel" id="lPanel"></div>
+  <div class="panel sp" id="sPanel" style="display:none"></div>
+  <h2>All test codes</h2>
+  <p class="hint">Each code takes Reading &amp; Writing from one book, Listening from a second book and Speaking from a third. These books are never shown in Practice. Click a row to open that code.</p>
+  <div id="all"></div>
+  <h2>How a test works</h2>
+  <ol>
+   <li>Choose the code above and press <b>Open this test</b>. You get a PIN. Write the code and the PIN on the board.</li>
+   <li>Students open the website, press <b>Test</b> and type the code and the PIN.</li>
+   <li><b>Listening first (30 minutes).</b> Students see the questions but no audio. You play Parts 1&ndash;4 from this page. Each recording already repeats itself, like the real exam.</li>
+   <li><b>Reading (45 minutes)</b> starts when students press &ldquo;I&rsquo;ve finished the Listening&rdquo;, or when the Listening time is up.</li>
+   <li><b>Writing (45 minutes):</b> the email and one Part 2 task (article or story &ndash; students choose).</li>
+   <li>The result goes to the <b>Tests</b> tab of your Google Sheet. Students do not see a pass or fail. Writing and Speaking are marked by you.</li>
+  </ol>
+ </div>
+ </div>
+</main>
+<div id="picOv"><img alt=""></div>
+<script src="config.js?v=1"></script>
+<script src="assets/lock.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* ---- login: the test codes, the speaking tests of the test books and the PINs come from the Google Sheet script ---- */
+function pw(){try{return localStorage.getItem('b1pet_tpw')||''}catch(e){return ''}}
+function showLogin(msg){$('login').style.display='';$('main').style.display='none';$('loginMsg').textContent=msg||'';$('tpw').focus()}
+function login(p){
+  if(!(window.PET_CONFIG||{}).sheetUrl){showLogin('The Google Sheet is not connected yet: paste its web address into config.js (sheetUrl).');return}
+  $('loginMsg').style.color='var(--mute)';$('loginMsg').textContent='Checking\u2026';
+  PETLOCK.call({type:'teacher',action:'login',pw:p}).then(function(r){
+    $('loginMsg').style.color='';
+    if(!r||!r.ok){try{localStorage.removeItem('b1pet_tpw')}catch(e){}
+      showLogin(r&&r.msg==='nopw'?'No teacher password has been set yet. Write one in the Google Sheet script (TEACHER_PASSWORD) and deploy a new version.':r&&r.msg==='pw'?'That password is not right.':'Something went wrong. Please try again.');return}
+    try{localStorage.setItem('b1pet_tpw',p)}catch(e){}
+    $('login').style.display='none';$('main').style.display='';start(r);
+  }).catch(function(){showLogin('Could not connect to the Google Sheet. Check your internet and try again.')});
+}
+$('bLogin').onclick=function(){var p=$('tpw').value;if(p)login(p)};
+$('tpw').addEventListener('keydown',function(e){if(e.key==='Enter')$('bLogin').click()});
+$('bLogout').onclick=function(e){e.preventDefault();try{localStorage.removeItem('b1pet_tpw')}catch(err){}location.reload()};
+if(pw())login(pw());else showLogin();
+
+function start(R){
+var EX=R.exams,SP=R.speak||{},OPEN=R.open||{},SKEW=(R.now||Date.now())-Date.now();
+var TN=function(t){return R.names[t]||'Test '+t};
+var codes=Object.keys(EX).map(Number).sort(function(a,b){return a-b}),sel=$('sel'),tab='L';
+sel.innerHTML=codes.map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('');
+var m=/[?&]code=(\d+)/.exec(location.search);if(m&&EX[+m[1]])sel.value=m[1];
+
+function listening(c){var e=EX[c],h='<p>Listening from <b>'+esc(TN(e.l))+'</b>.</p>';
+  for(var p=1;p<=4;p++)h+='<div class="trk"><b>Listening Part '+p+'</b><audio controls preload="none" src="audio/test'+e.l+'-part'+p+'.m4a"></audio></div>';
+  return h+'<p class="hint">Play Part 1, then Part 2, Part 3 and Part 4. Each recording already plays everything twice, with the pauses, like the real exam.</p>'}
+
+function speaking(c){var n=EX[c].sp,d=SP[n];
+  if(!d)return '<p>No Speaking test for this code.</p>';
+  var img='img/test'+n+'/';
+  var h='<p>Speaking from <b>'+esc(TN(n))+'</b>. About 12&ndash;17 minutes for a pair of students (Candidate A and Candidate B).</p>';
+  h+='<h3>Part 1 <small>(2&ndash;3 minutes)</small></h3><h4>Phase 1</h4>'
+   +'<p class="say">Good morning / afternoon / evening. Can I have your mark sheets, please?</p>'
+   +'<p class="do">Ask each candidate in turn.</p><ol>'+d.p1.phase1.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol>'
+   +'<h4>Phase 2</h4><p class="do">Choose one or more questions to ask each candidate. Ask Candidate A first.</p><ol>'
+   +d.p1.phase2.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol><p class="say">Thank you.</p>';
+  h+='<h3>Part 2 <small>(2&ndash;3 minutes)</small></h3>'
+   +'<p class="say">Now I&rsquo;d like each of you to talk on your own about something. I&rsquo;m going to give each of you a photograph and I&rsquo;d like you to talk about it.</p>'
+   +'<p class="say">A, here is your photograph. It shows '+esc(d.p2.a.topic)+'. B, you just listen. A, please tell us what you can see in the photograph.</p>'
+   +'<div class="pics"><img src="'+img+'sp2a.jpg" alt="Photograph for Candidate A"></div>'
+   +'<p class="do">About 1 minute. Back-up prompts: Talk about the people / person. Talk about the place. Talk about other things in the photograph.</p>'
+   +'<p class="say">Thank you. B, here is your photograph. It shows '+esc(d.p2.b.topic)+'. A, you just listen. B, please tell us what you can see in the photograph.</p>'
+   +'<div class="pics"><img src="'+img+'sp2b.jpg" alt="Photograph for Candidate B"></div>'
+   +'<p class="do">About 1 minute.</p><p class="say">Thank you.</p>';
+  h+='<h3>Part 3 <small>(about 2&ndash;3 minutes)</small></h3>'
+   +'<p class="say">Now, in this part of the test you&rsquo;re going to talk about something together for about two minutes. I&rsquo;m going to describe a situation to you.</p>'
+   +'<p class="say">'+esc(d.p3.situation)+'</p><div class="pics"><img src="'+img+'sp3.jpg" alt="Pictures for Part 3"></div>'
+   +'<p class="say">'+esc(d.p3.task)+'</p><p class="say">All right? Now, talk together.</p><p class="say">Thank you.</p>';
+  h+='<h3>Part 4 <small>(about 3 minutes)</small></h3><p class="do">Use the following questions, as appropriate. You can also ask: How / What about you? Do you agree? What do you think?</p><ol>'
+   +d.p4.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol><p class="say">Thank you. That is the end of the test.</p>';
+  return h}
+
+function table(c){var h='<table><tr><th>Code</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Open now?</th></tr>';
+  codes.forEach(function(x){var e=EX[x],o=OPEN[x];h+='<tr data-c="'+x+'"'+(x===c?' class="on"':'')+'><td>'+x+'</td><td>'+esc(TN(e.l))+'</td><td>'+esc(TN(e.rw))+'</td><td>'+esc(TN(e.sp))+'</td>'
+    +'<td>'+(o?'<span class="on-badge">Open &middot; PIN '+o.pin+'</span>':'<button data-open="'+x+'">Open</button>')+'</td></tr>'});
+  return h+'</table>'}
+
+/* ---- open / close a test code ---- */
+function hm(t){return new Date(t-SKEW).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function paintOpen(){
+  var c=+sel.value,o=OPEN[c],b=$('openBox');
+  b.className=o?'is-open':'';
+  b.innerHTML=o
+    ?'<span class="st">&#128994; Test code '+c+' is OPEN</span><span>PIN: <span class="pin">'+o.pin+'</span></span><span>Closes by itself at <b>'+hm(o.until)+'</b></span><button class="ob close" id="bClose">Close it now</button><small>Write the code and the PIN on the board. Students type both on the Test page. Students who already started can still finish and send their test after you close it.</small>'
+    :'<span class="st">&#128308; Test code '+c+' is closed</span><span>Students cannot start it.</span><button class="ob" id="bOpen">&#128275; Open this test</button><small>When you open it you get a new PIN. It stays open for 3 hours, or until you close it.</small>';
+  var bo=$('bOpen'),bc=$('bClose');
+  if(bo)bo.onclick=function(){act('open',c)};
+  if(bc)bc.onclick=function(){if(confirm('Close test code '+c+'? Students who have not started yet will not be able to start.'))act('close',c)};
+  $('all').innerHTML=table(c);
+}
+function act(a,c){
+  $('openBox').querySelectorAll('button').forEach(function(x){x.disabled=true});
+  PETLOCK.call({type:'teacher',action:a,code:c,pw:pw()}).then(function(r){
+    if(!r||!r.ok){alert(r&&r.msg==='pw'?'Your password has changed. Please log in again.':'Something went wrong. Please try again.');if(r&&r.msg==='pw'){localStorage.removeItem('b1pet_tpw');location.reload()}return}
+    OPEN=r.open||{};SKEW=(r.now||Date.now())-Date.now();paintOpen();
+  }).catch(function(){alert('Could not connect to the Google Sheet. Please try again.');paintOpen()});
+}
+function refresh(){PETLOCK.call({type:'teacher',action:'status',pw:pw()}).then(function(r){if(r&&r.ok){OPEN=r.open||{};SKEW=(r.now||Date.now())-Date.now();paintOpen()}}).catch(function(){})}
+setInterval(refresh,30000);
+
+function show(){var c=+sel.value,e=EX[c];
+  $('info').innerHTML='Listening: <b>'+esc(TN(e.l))+'</b> &middot; Reading &amp; Writing: <b>'+esc(TN(e.rw))+'</b> &middot; Speaking: <b>'+esc(TN(e.sp))+'</b>';
+  $('lPanel').innerHTML=listening(c);$('sPanel').innerHTML=speaking(c);paintOpen();
+  $('aWhole').href='preview.html?code='+c;
+  try{history.replaceState(null,'','?code='+c)}catch(err){}}
+function setTab(t){tab=t;$('tL').className=t==='L'?'on':'';$('tS').className=t==='S'?'on':'';
+  $('lPanel').style.display=t==='L'?'':'none';$('sPanel').style.display=t==='S'?'':'none'}
+sel.onchange=show;$('tL').onclick=function(){setTab('L')};$('tS').onclick=function(){setTab('S')};
+$('all').onclick=function(ev){var ob=ev.target.closest('button[data-open]');if(ob){var x=+ob.getAttribute('data-open');sel.value=x;show();act('open',x);return}
+  var tr=ev.target.closest('tr[data-c]');if(tr){sel.value=tr.getAttribute('data-c');show();window.scrollTo(0,0)}};
+$('sPanel').onclick=function(ev){if(ev.target.tagName==='IMG'){var o=$('picOv');o.querySelector('img').src=ev.target.src;o.className='on'}};
+$('picOv').onclick=function(){this.className=''};
+show();
+}
+})();
+</script>
+</body>
+</html>
