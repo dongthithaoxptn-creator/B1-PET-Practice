@@ -22,7 +22,7 @@ if(!CODE&&mt&&window.PET_PRACTICE&&PET_PRACTICE().indexOf(+mt[1])>=0){
   if(!pw){msg('<h1>Please log in first</h1><p><a href="teacher.html?code='+CODE+'">&larr; Teacher page</a></p>');return}
   PETLOCK.call({type:'teacher',action:'whole',code:CODE,pw:pw}).then(function(r){
     if(!r||!r.ok){msg(r&&r.msg==='code'?'<h1>Test code not found</h1><p><a href="teacher.html">&larr; Teacher page</a></p>':'<h1>Please log in again</h1><p><a href="teacher.html?code='+CODE+'">&larr; Teacher page</a></p>');return}
-    EX={l:r.l,rw:r.rw,sp:r.sp};TN=function(t){return r.names[t]||'Test '+t};
+    EX={l:r.l,rw:r.rw,sp:r.sp,pt:r.pt||0,v:r.v||0};TN=function(t){return r.names[t]||'Test '+t};
     return Promise.all([PETLOCK.open(r.l,r.kl),PETLOCK.open(r.rw,r.krw)]).then(function(t){
       t[0].answers=r.ansL;t[1].answers=r.ansR;t[1].samples=r.samples;init(t[0],t[1])});
   }).catch(function(){msg('Could not connect to the Google Sheet. <a href="teacher.html?code='+CODE+'">Back</a>')});
@@ -33,7 +33,7 @@ var RP=['r1','r2','r3','r4','r5','r6'],WP=['w1','w2'],LP=['l1','l2','l3','l4'],A
 Object.keys(LT.answers).forEach(function(k){if(/^L\d/.test(k))ANS[k]=LT.answers[k]});
 Object.keys(RT.answers).forEach(function(k){if(/^R/.test(k))ANS[k]=RT.answers[k]});
 var SAMPLES=RT.samples||{};
-var title=EX.single?TN(EX.l):'Test code '+CODE;
+var title=EX.single?TN(EX.l):EX.pt?'Progress Test '+EX.pt+' (version '+String.fromCharCode(64+EX.v)+') · code '+CODE:'Final test · code '+CODE;
 document.title=title+' – whole test (teacher)';
 app.innerHTML='<main class="pv" id="pv">'
  +'<div class="pv-top"><p><a href="teacher.html'+(EX.single?'':'?code='+CODE)+'">&larr; Teacher page</a></p>'
