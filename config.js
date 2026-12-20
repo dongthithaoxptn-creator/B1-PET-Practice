@@ -11,7 +11,7 @@
      succeed: Succeed in B1 Preliminary, Tests 1-8 = tests 14-21
    Test section (codes only): these tests are locked. Their codes, answers and PINs are in the Google Sheet script. */
 window.PET_CONFIG = {
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbxG7aJhtWm80rrxuv6NmXeAsPAanLV8ftMxUw3hpXlD_fXfMm-knE62GF3u2DTIsQSa/exec",
   classes: [],
   a2Url: "https://dongthithaoxptn-creator.github.io/A2-KET-Practice/",
   maxPlays: 1,
