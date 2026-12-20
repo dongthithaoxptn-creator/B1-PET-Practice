@@ -18,6 +18,9 @@
 .tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 .tt th{background:var(--sky)}
 .tt tr.on td{background:#fff8e6;font-weight:700}
+.tt tr.grp td{background:var(--navy);color:#fff;font-size:14.5px;cursor:default}
+.tt td small{color:var(--mute);font-weight:400}
+.tt .pick #info{flex-basis:100%}
 .tt tr{cursor:pointer}
 .trk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
 .trk b{color:var(--navy)}
@@ -65,7 +68,9 @@
   <div class="panel" id="lPanel"></div>
   <div class="panel sp" id="sPanel" style="display:none"></div>
   <h2>All test codes</h2>
-  <p class="hint">Each code takes Reading &amp; Writing from one book, Listening from a second book and Speaking from a third. These books are never shown in Practice. Click a row to open that code.</p>
+  <p class="hint"><b>Final test codes 1&ndash;24:</b> each code takes Reading &amp; Writing from one book, Listening from a second book and Speaking from a third.
+  <b>Progress tests (codes 101&ndash;302):</b> Progress Test 1 (after Units 1&ndash;4), 2 (after Units 5&ndash;8) and 3 (after the revision units), each a full test in two versions, A and B, from Collins and Succeed Tests 5&ndash;7.
+  None of these tests is shown in Practice. Click a row to open that code.</p>
   <div id="all"></div>
   <h2>How a test works</h2>
   <ol>
@@ -74,13 +79,14 @@
    <li><b>Listening first (40 minutes).</b> Students see the questions but no audio. You play Parts 1&ndash;4 from this page. Each recording already repeats itself, like the real exam.</li>
    <li><b>Reading (45 minutes)</b> starts when students press &ldquo;I&rsquo;ve finished the Listening&rdquo;, or when the Listening time is up.</li>
    <li><b>Writing (45 minutes):</b> the email and one Part 2 task (article or story &ndash; students choose).</li>
-   <li>The result goes to the <b>Tests</b> tab of your Google Sheet. Students do not see a pass or fail. Writing and Speaking are marked by you.</li>
+   <li>The result goes to the <b>Tests</b> tab of your Google Sheet (progress tests: the <b>Progress</b> tab). Students do not see a pass or fail. Writing and Speaking are marked by you.</li>
+   <li>Students must stay on the test page. If they open another tab or app, close or reload the page, or open the test in a second tab, they see a warning, and the last columns of the sheet show how often and for how long (those rows are red).</li>
   </ol>
  </div>
  </div>
 </main>
 <div id="picOv"><img alt=""></div>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="assets/lock.js?v=1"></script>
 <script>
 (function(){
@@ -110,7 +116,14 @@ function start(R){
 var EX=R.exams,SP=R.speak||{},OPEN=R.open||{},SKEW=(R.now||Date.now())-Date.now();
 var TN=function(t){return R.names[t]||'Test '+t};
 var codes=Object.keys(EX).map(Number).sort(function(a,b){return a-b}),sel=$('sel'),tab='L';
-sel.innerHTML=codes.map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('');
+/* final test codes 1-24; progress test codes 101-302 (Progress Test 1 version A = 101, version B = 102 ...) */
+function ver(e){return String.fromCharCode(64+e.v)}
+function grp(e){return e.pt?'Progress Test '+e.pt:'Final test'}
+function kind(e){return e.pt?'Progress Test '+e.pt+' &middot; version '+ver(e):'Final test'}
+var og=null,lastG='';
+codes.forEach(function(c){var e=EX[c];
+  if(grp(e)!==lastG){lastG=grp(e);og=document.createElement('optgroup');og.label=lastG;sel.appendChild(og)}
+  var o=document.createElement('option');o.value=c;o.innerHTML=c+(e.pt?' &middot; version '+ver(e):'');og.appendChild(o)});
 var m=/[?&]code=(\d+)/.exec(location.search);if(m&&EX[+m[1]])sel.value=m[1];
 
 function listening(c){var e=EX[c],h='<p>Listening from <b>'+esc(TN(e.l))+'</b>.</p>';
@@ -143,7 +156,10 @@ function speaking(c){var n=EX[c].sp,d=SP[n];
   return h}
 
 function table(c){var h='<table><tr><th>Code</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Open now?</th></tr>';
-  codes.forEach(function(x){var e=EX[x],o=OPEN[x];h+='<tr data-c="'+x+'"'+(x===c?' class="on"':'')+'><td>'+x+'</td><td>'+esc(TN(e.l))+'</td><td>'+esc(TN(e.rw))+'</td><td>'+esc(TN(e.sp))+'</td>'
+  var g='';
+  codes.forEach(function(x){var e=EX[x],o=OPEN[x];
+    if(grp(e)!==g){g=grp(e);h+='<tr class="grp"><td colspan="5"><b>'+g+'</b>'+(e.pt?' &middot; a full test (Listening 40 min, Reading 45 min, Writing 45 min, Speaking)':' &middot; Listening 40 min, Reading 45 min, Writing 45 min, Speaking')+'</td></tr>'}
+    h+='<tr data-c="'+x+'"'+(x===c?' class="on"':'')+'><td>'+x+(e.pt?' <small>('+ver(e)+')</small>':'')+'</td><td>'+esc(TN(e.l))+'</td><td>'+esc(TN(e.rw))+'</td><td>'+esc(TN(e.sp))+'</td>'
     +'<td>'+(o?'<span class="on-badge">Open &middot; PIN '+o.pin+'</span>':'<button data-open="'+x+'">Open</button>')+'</td></tr>'});
   return h+'</table>'}
 
@@ -171,7 +187,7 @@ function refresh(){PETLOCK.call({type:'teacher',action:'status',pw:pw()}).then(f
 setInterval(refresh,30000);
 
 function show(){var c=+sel.value,e=EX[c];
-  $('info').innerHTML='Listening: <b>'+esc(TN(e.l))+'</b> &middot; Reading &amp; Writing: <b>'+esc(TN(e.rw))+'</b> &middot; Speaking: <b>'+esc(TN(e.sp))+'</b>';
+  $('info').innerHTML='<b>'+kind(e)+'</b><br>Listening: <b>'+esc(TN(e.l))+'</b> &middot; Reading &amp; Writing: <b>'+esc(TN(e.rw))+'</b> &middot; Speaking: <b>'+esc(TN(e.sp))+'</b>';
   $('lPanel').innerHTML=listening(c);$('sPanel').innerHTML=speaking(c);paintOpen();
   $('aWhole').href='preview.html?code='+c;
   try{history.replaceState(null,'','?code='+c)}catch(err){}}

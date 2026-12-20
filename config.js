@@ -7,8 +7,9 @@
    maxPlays: how many times students may press play on each listening recording (the audio already repeats itself).
    Practice section (students choose freely) - the site's test numbers:
      oxford:  B1 Preliminary for Schools Exam Trainer (Oxford), Tests 2-6 = tests 1-5 (Test 1 is the guided test, left out)
-     collins: Collins Practice Tests for B1 Preliminary, Tests 1-8 = tests 6-13
-     succeed: Succeed in B1 Preliminary, Tests 1-8 = tests 14-21
+     collins: Collins Practice Tests for B1 Preliminary, Tests 1-8 = tests 6-13 (Tests 1-4 and 8 in Practice)
+     succeed: Succeed in B1 Preliminary, Tests 1-8 = tests 14-21 (Tests 1-4 and 8 in Practice)
+   Progress tests (codes 101-302) use Collins Tests 5-7 (tests 10-12) and Succeed Tests 5-7 (tests 18-20). These are NOT shown in Practice.
    Test section (codes only): these tests are locked. Their codes, answers and PINs are in the Google Sheet script. */
 window.PET_CONFIG = {
   sheetUrl: "https://script.google.com/macros/s/AKfycbxG7aJhtWm80rrxuv6NmXeAsPAanLV8ftMxUw3hpXlD_fXfMm-knE62GF3u2DTIsQSa/exec",
@@ -16,8 +17,8 @@ window.PET_CONFIG = {
   a2Url: "https://dongthithaoxptn-creator.github.io/A2-KET-Practice/",
   maxPlays: 1,
   oxford: [1, 2, 3, 4, 5],
-  collins: [6, 7, 8, 9, 10, 11, 12, 13],
-  succeed: [14, 15, 16, 17, 18, 19, 20, 21]
+  collins: [6, 7, 8, 9, 13],
+  succeed: [14, 15, 16, 17, 21]
 };
 /* All tests students may open in Practice */
 window.PET_PRACTICE = function () { var c = window.PET_CONFIG; return [].concat(c.oxford || [], c.collins || [], c.succeed || []); };
