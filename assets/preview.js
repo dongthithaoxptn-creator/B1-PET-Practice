@@ -41,7 +41,7 @@ app.innerHTML='<main class="pv" id="pv">'
  +(EX.single?'':'<p>Listening: <b>'+escH(TN(EX.l))+'</b> &middot; Reading &amp; Writing: <b>'+escH(TN(EX.rw))+'</b> &middot; Speaking: <b>'+escH(TN(EX.sp))+'</b> (on the teacher page)</p>')
  +'<p>This is what your students see, with the correct answers marked in green. Nothing here is timed or sent to the sheet.</p>'
  +'<label class="tg"><input type="checkbox" id="showAns" checked> Show the answers</label> &nbsp; <a href="#" id="bPrint">&#128424; Print / Save as PDF</a></div>'
- +'<h2 class="pvh l">&#127911; Listening &middot; Parts 1&ndash;4 &middot; 30 minutes</h2>'
+ +'<h2 class="pvh l">&#127911; Listening &middot; Parts 1&ndash;4 &middot; '+(CODE?40:30)+' minutes</h2>'
  +LP.map(function(p){return LT.parts[p]}).join('\n')
  +'<h2 class="pvh">&#128214; Reading &middot; Parts 1&ndash;6 &middot; 45 minutes</h2>'
  +RP.map(function(p){return RT.parts[p]}).join('\n')

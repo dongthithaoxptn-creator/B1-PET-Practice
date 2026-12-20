@@ -1,11 +1,11 @@
 /* B1 Preliminary for Schools – TEST (exam) mode.
-   exam.html?code=N — Listening first (30 min, the teacher plays the audio), then Reading (45 min), then Writing (45 min).
+   exam.html?code=N — Listening first (40 min, the teacher plays the audio), then Reading (45 min), then Writing (45 min).
    The test code is locked: the student types the code + PIN on the home page, the Google Sheet script checks them
    and gives the keys to open the encrypted test (tests/locked/tN.dat). The script also marks the test, so no answers are here. */
 (function(){
 'use strict';
 var CFG=window.PET_CONFIG||{};
-var L_MIN=30,R_MIN=45,W_MIN=45,MS={listen:L_MIN*60000,read:R_MIN*60000,write:W_MIN*60000};
+var L_MIN=40,R_MIN=45,W_MIN=45,MS={listen:L_MIN*60000,read:R_MIN*60000,write:W_MIN*60000};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -37,10 +37,10 @@ app.innerHTML='<div id="bar"><div class="bar-in"><div class="brand"><a class="ho
  +'<div id="banner"></div></div><main>'
  +'<div class="intro" id="intro"><h1>B1 Preliminary &ndash; Test <span class="mode">Test code '+CODE+'</span></h1>'
  +'<div class="student">&#128100; <span>Student: <b>'+escH(NAME)+'</b> &middot; Class: <b>'+escH(CLASS)+'</b></span><a href="index.html?change=1">Not you? Change</a></div>'
- +'<div class="exparts three"><div class="expart l"><b>1. Listening</b><span>Parts 1&ndash;4 &middot; Questions 1&ndash;25 &middot; 30 minutes</span></div><div class="expart"><b>2. Reading</b><span>Parts 1&ndash;6 &middot; Questions 1&ndash;32 &middot; 45 minutes</span></div><div class="expart w"><b>3. Writing</b><span>Part 1 email &middot; Part 2 article or story &middot; 45 minutes</span></div></div>'
+ +'<div class="exparts three"><div class="expart l"><b>1. Listening</b><span>Parts 1&ndash;4 &middot; Questions 1&ndash;25 &middot; 40 minutes</span></div><div class="expart"><b>2. Reading</b><span>Parts 1&ndash;6 &middot; Questions 1&ndash;32 &middot; 45 minutes</span></div><div class="expart w"><b>3. Writing</b><span>Part 1 email &middot; Part 2 article or story &middot; 45 minutes</span></div></div>'
  +'<ul><li><b>Listening comes first.</b> Your teacher plays the audio for the whole class &ndash; listen carefully. There is no audio on your screen.</li>'
- +'<li>The 30-minute countdown starts when you press <b>Start the test</b>.</li>'
- +'<li>When you finish the Listening, press <b>I&rsquo;ve finished my Listening</b>. When the 30 minutes are over, the Reading starts by itself. You cannot go back.</li>'
+ +'<li>The 40-minute countdown starts when you press <b>Start the test</b>.</li>'
+ +'<li>When you finish the Listening, press <b>I&rsquo;ve finished my Listening</b>. When the 40 minutes are over, the Reading starts by itself. You cannot go back.</li>'
  +'<li>Reading has 45 minutes, then Writing has 45 minutes. You can move on early. When the time is up, the next part starts by itself.</li>'
  +'<li>At the end your test and your writing are sent to your teacher, and you see your Listening and Reading score.</li></ul>'
  +'<div class="ready"><button id="bStartTest">&#9654; Start the test</button><p>Wait until your teacher tells you to start.</p></div></div>'
